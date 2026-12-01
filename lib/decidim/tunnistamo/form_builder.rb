@@ -45,7 +45,9 @@ module Decidim
       #
       def group_text_field(attribute, options = {})
         group_field(attribute, options) do |field_options|
-          ActionView::Helpers::Tags::TextField.new(@object_name, attribute, self, field_options).render
+          ActionView::Helpers::FormBuilder.instance_method(:text_field)
+                                          .bind(self)
+                                          .call(attribute, field_options)
         end
       end
 

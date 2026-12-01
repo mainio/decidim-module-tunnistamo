@@ -7,9 +7,9 @@ module Decidim::Tunnistamo
     subject { described_class.new(form, user) }
 
     let(:organization) { create(:organization) }
-    let(:user) { create(:user, organization: organization) }
+    let(:user) { create(:user, organization:) }
 
-    let(:form) { double(email: email, invalid?: false) }
+    let(:form) { double(email:, invalid?: false) }
     let(:email) { Faker::Internet.email }
 
     context "when user doesnt have confirmation token" do

@@ -76,7 +76,7 @@ describe Decidim::Tunnistamo::Authentication::Authenticator do
   describe "#user_params_from_oauth_hash" do
     shared_examples_for "expected hash" do
       it "returns the expected hash" do
-        signature = ::Decidim::OmniauthRegistrationForm.create_signature(
+        signature = Decidim::OmniauthRegistrationForm.create_signature(
           oauth_provider,
           oauth_uid
         )
@@ -138,7 +138,7 @@ describe Decidim::Tunnistamo::Authentication::Authenticator do
   end
 
   describe "#identify_user!" do
-    let(:user) { create(:user, :confirmed, organization: organization) }
+    let(:user) { create(:user, :confirmed, organization:) }
 
     it "creates a new identity for the user" do
       id = subject.identify_user!(user)
@@ -154,7 +154,7 @@ describe Decidim::Tunnistamo::Authentication::Authenticator do
     context "when an identity already exists" do
       let!(:identity) do
         user.identities.create!(
-          organization: organization,
+          organization:,
           provider: oauth_provider,
           uid: oauth_uid
         )
@@ -166,11 +166,11 @@ describe Decidim::Tunnistamo::Authentication::Authenticator do
     end
 
     context "when a matching identity already exists for another user" do
-      let(:another_user) { create(:user, :confirmed, organization: organization) }
+      let(:another_user) { create(:user, :confirmed, organization:) }
 
       before do
         another_user.identities.create!(
-          organization: organization,
+          organization:,
           provider: oauth_provider,
           uid: oauth_uid
         )
@@ -187,9 +187,9 @@ describe Decidim::Tunnistamo::Authentication::Authenticator do
   end
 
   describe "#authorize_user!" do
-    let(:user) { create(:user, :confirmed, organization: organization) }
+    let(:user) { create(:user, :confirmed, organization:) }
     let(:signature) do
-      ::Decidim::OmniauthRegistrationForm.create_signature(
+      Decidim::OmniauthRegistrationForm.create_signature(
         oauth_provider,
         oauth_uid
       )
@@ -213,7 +213,7 @@ describe Decidim::Tunnistamo::Authentication::Authenticator do
       let!(:authorization) do
         Decidim::Authorization.create!(
           name: "tunnistamo_idp",
-          user: user,
+          user:,
           unique_id: signature
         )
       end
@@ -231,7 +231,7 @@ describe Decidim::Tunnistamo::Authentication::Authenticator do
     end
 
     context "when a matching authorization already exists for another user" do
-      let(:another_user) { create(:user, :confirmed, organization: organization) }
+      let(:another_user) { create(:user, :confirmed, organization:) }
 
       before do
         Decidim::Authorization.create!(

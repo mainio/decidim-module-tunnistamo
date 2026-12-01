@@ -17,21 +17,21 @@ module Decidim
       let(:oauth_hash) do
         {
           provider: "tunnistamo",
-          uid: uid,
+          uid:,
           info: {
-            email: email,
-            name: name,
-            given_name: given_name,
-            family_name: family_name,
-            amr: amr
+            email:,
+            name:,
+            given_name:,
+            family_name:,
+            amr:
           },
           extra: {
             raw_info: {
-              email: email,
-              name: name,
-              given_name: given_name,
-              family_name: family_name,
-              amr: amr
+              email:,
+              name:,
+              given_name:,
+              family_name:,
+              amr:
             }
           }
         }
@@ -135,7 +135,7 @@ module Decidim
             end
 
             context "when the user is an admin with a pending password change request" do
-              let!(:user) { create(:user, :admin, organization: organization, email: email, sign_in_count: 1, password_updated_at: 1.year.ago) }
+              let!(:user) { create(:user, :admin, organization:, email:, sign_in_count: 1, password_updated_at: 1.year.ago) }
 
               it "redirects to the password change path" do
                 get(
@@ -167,7 +167,7 @@ module Decidim
         context "when user is signed in" do
           let(:session) { nil }
           let!(:confirmed_user) do
-            create(:user, :confirmed, organization: organization)
+            create(:user, :confirmed, organization:)
           end
 
           before do
@@ -215,7 +215,7 @@ module Decidim
         end
 
         context "when identify with social media provider" do
-          let(:confirmed_user) { create(:user, :confirmed, organization: organization) }
+          let(:confirmed_user) { create(:user, :confirmed, organization:) }
           let(:amr) { "google" }
 
           before do
@@ -235,7 +235,7 @@ module Decidim
         end
 
         context "when there is strong providers" do
-          let(:confirmed_user) { create(:user, :confirmed, organization: organization) }
+          let(:confirmed_user) { create(:user, :confirmed, organization:) }
           let(:amr) { "suomifi" }
 
           before do
@@ -256,9 +256,9 @@ module Decidim
         end
 
         context "when identity is bound to another user" do
-          let(:confirmed_user) { create(:user, :confirmed, organization: organization) }
-          let(:another_user) { create(:user, :confirmed, organization: organization) }
-          let!(:identity) { create(:identity, user: another_user, provider: "tunnistamo", uid: uid, organization: organization) }
+          let(:confirmed_user) { create(:user, :confirmed, organization:) }
+          let(:another_user) { create(:user, :confirmed, organization:) }
+          let!(:identity) { create(:identity, user: another_user, provider: "tunnistamo", uid:, organization:) }
 
           before do
             sign_in confirmed_user

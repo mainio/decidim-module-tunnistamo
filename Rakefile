@@ -2,10 +2,13 @@
 
 require "decidim/dev/common_rake"
 
-def install_module(path)
+def install_module(path, env = {})
   Dir.chdir(path) do
-    system("bundle exec rake decidim_tunnistamo:install:migrations")
-    system("bundle exec rake db:migrate")
+    # Disable Spring to evade reloading error.
+    # (Spring reloads, and therefore needs the application to have reloading enabled.) This is disabled by default.
+
+    system(env, "bundle exec rake decidim_tunnistamo:install:migrations")
+    system(env, "bundle exec rake db:migrate")
   end
 end
 
@@ -21,8 +24,10 @@ task test_app: "decidim:generate_external_test_app" do
   ENV["OMNIAUTH_TUNNISTAMO_SERVER_URI"] = "https://auth.tunnistamo-test.fi"
   ENV["OMNIAUTH_TUNNISTAMO_CLIENT_ID"] = "client_id"
   ENV["OMNIAUTH_TUNNISTAMO_CLIENT_SECRET"] = "client_secret"
-  install_module("spec/decidim_dummy_app")
-  Dir.chdir("spec/decidim_dummy_app") { system("bundle exec rails generate decidim:tunnistamo:install --test-initializer true") }
+  install_module("spec/decidim_dummy_app", { "DISABLE_SPRING" => "1", "RAILS_ENV" => "test" })
+  Dir.chdir("spec/decidim_dummy_app") do
+    system({ "DISABLE_SPRING" => "1", "RAILS_ENV" => "test" }, "bundle exec rails generate decidim:tunnistamo:install --test-initializer true")
+  end
 end
 
 desc "Generates a development app."

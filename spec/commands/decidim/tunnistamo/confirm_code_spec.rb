@@ -10,7 +10,7 @@ module Decidim::Tunnistamo
     let(:user) do
       create(
         :user,
-        organization: organization,
+        organization:,
         tunnistamo_email_sent_to: email,
         tunnistamo_email_code_sent_at: Time.current,
         tunnistamo_email_code: "123456"
@@ -20,7 +20,7 @@ module Decidim::Tunnistamo
       double(
         current_organization: organization,
         current_user: user,
-        email: email,
+        email:,
         code_valid?: true,
         invalid?: invalid
       )
@@ -28,15 +28,15 @@ module Decidim::Tunnistamo
     let(:email) { Faker::Internet.unique.email }
     let(:invalid) { false }
 
-    let!(:identity) { create(:identity, user: user, provider: "tunnistamo", uid: SecureRandom.uuid) }
-    let!(:authorization) { Decidim::Authorization.create(name: "tunnistamo_idp", user: user, granted_at: Time.current) }
+    let!(:identity) { create(:identity, user:, provider: "tunnistamo", uid: SecureRandom.uuid) }
+    let!(:authorization) { Decidim::Authorization.create(name: "tunnistamo_idp", user:, granted_at: Time.current) }
 
     before do
       allow(subject).to receive(:bypass_sign_in).and_return(true)
     end
 
     context "when there is existing user with same email" do
-      let!(:existing_user) { create(:user, email: email, organization: organization) }
+      let!(:existing_user) { create(:user, email:, organization:) }
 
       it "switches authorization and identity to existing user and deletes current user" do
         expect { subject.call }.to broadcast(:ok, email)
@@ -54,8 +54,8 @@ module Decidim::Tunnistamo
     end
 
     context "when there is existing identity with same email" do
-      let!(:identity) { create(:identity, user: another_user, provider: "tunnistamo", organization: organization) }
-      let(:another_user) { create(:user, :confirmed, organization: organization, email: email) }
+      let!(:identity) { create(:identity, user: another_user, provider: "tunnistamo", organization:) }
+      let(:another_user) { create(:user, :confirmed, organization:, email:) }
 
       it "doesnt confirm user" do
         expect { subject.call }.to broadcast(:invalid)
@@ -63,8 +63,8 @@ module Decidim::Tunnistamo
     end
 
     context "when there is existing authorization with same email" do
-      let!(:authorization) { create(:authorization, name: "tunnistamo_idp", user: another_user, organization: organization, granted_at: 1.day.ago) }
-      let(:another_user) { create(:user, :confirmed, organization: organization, email: email) }
+      let!(:authorization) { create(:authorization, name: "tunnistamo_idp", user: another_user, organization:, granted_at: 1.day.ago) }
+      let(:another_user) { create(:user, :confirmed, organization:, email:) }
 
       it "doesnt confirm user" do
         expect { subject.call }.to broadcast(:invalid)

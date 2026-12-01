@@ -10,7 +10,7 @@ module Decidim
       let(:organization) { create(:organization) }
       let(:context) { { "current_organization" => organization } }
       let(:attributes) { { code: param_code } }
-      let!(:user) { create(:user, organization: organization, tunnistamo_email_code_sent_at: Time.current, tunnistamo_email_code: actual_code) }
+      let!(:user) { create(:user, organization:, tunnistamo_email_code_sent_at: Time.current, tunnistamo_email_code: actual_code) }
       let(:actual_code) { rand(100_000..999_999).to_s }
 
       before do

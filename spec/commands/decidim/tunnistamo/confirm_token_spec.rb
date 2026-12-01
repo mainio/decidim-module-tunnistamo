@@ -10,21 +10,21 @@ module Decidim::Tunnistamo
     let(:user) do
       create(
         :user,
-        organization: organization,
+        organization:,
         tunnistamo_email_sent_to: email,
         tunnistamo_email_code_sent_at: Time.current,
         tunnistamo_email_code: "123456",
-        confirmation_token: confirmation_token
+        confirmation_token:
       )
     end
     let(:form) do
       double(
         current_organization: organization,
         current_user: user,
-        email: email,
+        email:,
         invalid?: invalid,
-        user: user,
-        confirmation_token: confirmation_token
+        user:,
+        confirmation_token:
       )
     end
     let(:email) { Faker::Internet.unique.email }

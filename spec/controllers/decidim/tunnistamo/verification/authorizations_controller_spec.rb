@@ -5,7 +5,7 @@ require "spec_helper"
 module Decidim
   module Tunnistamo
     module Verification
-      describe AuthorizationsController, type: :controller do
+      describe AuthorizationsController do
         routes { Decidim::Tunnistamo::Verification::Engine.routes }
 
         let(:user) { create(:user, :confirmed) }

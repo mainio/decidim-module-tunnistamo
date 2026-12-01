@@ -4,11 +4,11 @@ require "spec_helper"
 
 module Decidim
   module Tunnistamo
-    describe EmailConfirmationsController, type: :controller do
+    describe EmailConfirmationsController do
       routes { Decidim::Tunnistamo::Engine.routes }
 
       let(:organization) { create(:organization) }
-      let!(:user) { create(:user, organization: organization) }
+      let!(:user) { create(:user, organization:) }
       let(:email) { Faker::Internet.unique.email }
 
       before do
@@ -31,10 +31,10 @@ module Decidim
         end
 
         describe "POST create" do
-          let(:params) { { email: email } }
+          let(:params) { { email: } }
 
           it "sends confirmation email and redirects" do
-            post :create, params: params
+            post(:create, params:)
 
             expect(Decidim::User.last.tunnistamo_email_sent_to).to eq(email)
             expect(response).to have_http_status(:redirect)
@@ -58,10 +58,10 @@ module Decidim
           end
 
           context "with right code" do
-            let(:params) { { code: code } }
+            let(:params) { { code: } }
 
             it "confirms the user" do
-              post :confirm_with_code, params: params
+              post(:confirm_with_code, params:)
 
               expect(Decidim::User.last.confirmed_at).to be_between(1.minute.ago, Time.current)
               expect(flash[:notice]).to be_present
@@ -72,7 +72,7 @@ module Decidim
             let(:params) { { code: "123456" } }
 
             it "doesnt confirm the user" do
-              post :confirm_with_code, params: params
+              post(:confirm_with_code, params:)
 
               expect(Decidim::User.last.confirmed_at).to be_nil
               expect(flash[:alert]).to be_present
@@ -88,7 +88,7 @@ module Decidim
           end
 
           it "confirms the user" do
-            post :confirm_with_token, params: params
+            post(:confirm_with_token, params:)
 
             expect(Decidim::User.last.confirmed_at).to be_between(1.minute.ago, Time.current)
             expect(flash[:notice]).to be_present
@@ -105,7 +105,7 @@ module Decidim
           end
 
           it "confirms the user" do
-            post :confirm_with_token, params: params
+            post(:confirm_with_token, params:)
 
             expect(Decidim::User.last.confirmed_at).to be_between(1.minute.ago, Time.current)
             expect(flash[:notice]).to be_present
@@ -118,7 +118,7 @@ module Decidim
           end
 
           it "confirms the user" do
-            post :confirm_with_token, params: params
+            post(:confirm_with_token, params:)
 
             expect(Decidim::User.last.confirmed_at).to be_nil
             expect(flash[:alert]).to be_present

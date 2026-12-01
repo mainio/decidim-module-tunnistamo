@@ -3,11 +3,11 @@
 module Decidim
   module Tunnistamo
     def self.decidim_version
-      "~> 0.28.0"
+      "~> 0.29.0"
     end
 
     def self.version
-      "0.28.0"
+      "0.29.0"
     end
   end
 end

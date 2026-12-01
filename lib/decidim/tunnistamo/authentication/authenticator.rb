@@ -53,7 +53,7 @@ module Decidim
 
         def identify_user!(user)
           identity = user.identities.find_by(
-            organization: organization,
+            organization:,
             provider: oauth_data[:provider],
             uid: user_identifier
           )
@@ -61,7 +61,7 @@ module Decidim
 
           # Check that the identity is not already bound to another user.
           id = Decidim::Identity.find_by(
-            organization: organization,
+            organization:,
             provider: oauth_data[:provider],
             uid: user_identifier
           )
@@ -69,7 +69,7 @@ module Decidim
           raise IdentityBoundToOtherUserError if id
 
           user.identities.create!(
-            organization: organization,
+            organization:,
             provider: oauth_data[:provider],
             uid: user_identifier
           )
@@ -85,7 +85,7 @@ module Decidim
           else
             authorization = Decidim::Authorization.find_or_initialize_by(
               name: "tunnistamo_idp",
-              user: user
+              user:
             )
           end
 
@@ -104,7 +104,7 @@ module Decidim
         end
 
         def strong_identity_provider?
-          return false unless Decidim::Tunnistamo&.strong_identity_providers
+          return false unless Decidim::Tunnistamo.strong_identity_providers
 
           identity_provider = oauth_raw_info[:amr]
           return false unless identity_provider

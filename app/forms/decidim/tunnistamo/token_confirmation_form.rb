@@ -12,7 +12,7 @@ module Decidim
 
       def user
         @user ||= UserFinder.find_by(
-          confirmation_token: confirmation_token
+          confirmation_token:
         )
       end
 

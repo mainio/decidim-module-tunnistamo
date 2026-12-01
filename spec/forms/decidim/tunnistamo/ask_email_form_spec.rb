@@ -9,7 +9,7 @@ module Decidim
 
       let(:organization) { create(:organization) }
       let(:context) { { "current_organization" => organization } }
-      let(:attributes) { { email: email } }
+      let(:attributes) { { email: } }
 
       context "when email is present" do
         let(:email) { Faker::Internet.email }

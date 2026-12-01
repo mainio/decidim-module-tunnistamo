@@ -71,10 +71,10 @@ describe Decidim::Tunnistamo::Generators::InstallGenerator do
 
     let(:secrets_yml) do
       secrets_yml_template.gsub(
-        /%TUNNISTAMO_INJECTION_DEFAULT%/,
+        "%TUNNISTAMO_INJECTION_DEFAULT%",
         ""
       ).gsub(
-        /%TUNNISTAMO_INJECTION_DEVELOPMENT%/,
+        "%TUNNISTAMO_INJECTION_DEVELOPMENT%",
         ""
       )
     end
@@ -94,10 +94,10 @@ describe Decidim::Tunnistamo::Generators::InstallGenerator do
       development += "      icon: login-box-line\n"
 
       secrets_yml_template.gsub(
-        /%TUNNISTAMO_INJECTION_DEFAULT%/,
+        "%TUNNISTAMO_INJECTION_DEFAULT%",
         default
       ).gsub(
-        /%TUNNISTAMO_INJECTION_DEVELOPMENT%/,
+        "%TUNNISTAMO_INJECTION_DEVELOPMENT%",
         development
       )
     end

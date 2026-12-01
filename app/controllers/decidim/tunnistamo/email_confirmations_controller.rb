@@ -21,12 +21,12 @@ module Decidim
 
         ::Decidim::Tunnistamo::SendConfirmationEmail.call(@form, current_user) do
           on(:ok) do
-            flash[:notice] = t("decidim.tunnistamo.email_confirmations.create.success")
+            flash[:notice] = t(".success")
             redirect_to preview_email_confirmations_path, email: @form.email
           end
 
           on(:invalid) do
-            flash.now[:alert] = t("decidim.tunnistamo.email_confirmations.create.invalid")
+            flash.now[:alert] = t(".invalid")
             render :new
           end
         end
@@ -42,12 +42,12 @@ module Decidim
 
         ::Decidim::Tunnistamo::ConfirmToken.call(@form) do
           on(:ok) do
-            flash[:notice] = t("decidim.tunnistamo.email_confirmations.confirm_with_token.success")
+            flash[:notice] = t(".success")
             redirect_to after_sign_in_path_for current_user || Decidim::User
           end
 
           on(:invalid) do
-            flash.now[:alert] = t("decidim.tunnistamo.email_confirmations.confirm_with_token.invalid")
+            flash.now[:alert] = t(".invalid")
             redirect_to new_email_confirmation_path
           end
         end
@@ -58,12 +58,12 @@ module Decidim
 
         ::Decidim::Tunnistamo::ConfirmCode.call(@form, current_user) do
           on(:ok) do
-            flash[:notice] = t("decidim.tunnistamo.email_confirmations.confirm_with_code.success")
+            flash[:notice] = t(".success")
             redirect_to after_sign_in_path_for current_user
           end
 
           on(:invalid) do
-            flash.now[:alert] = t("decidim.tunnistamo.email_confirmations.confirm_with_code.invalid")
+            flash.now[:alert] = t(".invalid")
             render :preview
           end
         end

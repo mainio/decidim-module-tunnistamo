@@ -24,7 +24,7 @@ module Decidim
       private
 
       def find_another_user_with_same_email
-        another_user = UserFinder.find_by(email: email, organization: current_organization)
+        another_user = UserFinder.find_by(email:, organization: current_organization)
         return another_user if another_user && another_user.id != current_user.id
 
         false
