@@ -702,7 +702,7 @@ GEM
     responders (3.2.1)
       actionpack (>= 7.0)
       railties (>= 7.0)
-    rexml (3.4.4)
+    rexml (3.4.1)
     rspec (3.13.2)
       rspec-core (~> 3.13.0)
       rspec-expectations (~> 3.13.0)
@@ -892,6 +892,7 @@ DEPENDENCIES
   listen (~> 3.8)
   omniauth-tunnistamo!
   puma (>= 6.4.2)
+  rexml (= 3.4.1)
   uglifier (~> 4.1)
   web-console (~> 4.2)
 
