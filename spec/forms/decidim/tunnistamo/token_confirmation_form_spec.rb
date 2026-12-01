@@ -10,7 +10,7 @@ module Decidim
       let(:organization) { create(:organization) }
       let(:context) { { "current_organization" => organization } }
       let(:attributes) { { user_id: user.id, confirmation_token: param_token } }
-      let!(:user) { create(:user, organization: organization, tunnistamo_email_code_sent_at: Time.current, confirmation_token: actual_token) }
+      let!(:user) { create(:user, organization:, tunnistamo_email_code_sent_at: Time.current, confirmation_token: actual_token) }
       let(:actual_token) { Faker::Internet.unique.password }
 
       before do

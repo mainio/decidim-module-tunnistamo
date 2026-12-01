@@ -87,7 +87,7 @@ module Decidim
       auth_uri = URI.parse(server_uri) if server_uri
       {
         issuer: "#{server_uri}/openid",
-        scope: scope,
+        scope:,
         client_options: {
           port: auth_uri&.port,
           scheme: auth_uri&.scheme,

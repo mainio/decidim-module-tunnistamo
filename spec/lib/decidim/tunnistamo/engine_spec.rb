@@ -22,7 +22,7 @@ describe Decidim::Tunnistamo::Engine do
       expect(
         Decidim::Core::Engine.routes.recognize_path(
           "/users/auth/tunnistamo",
-          method: method
+          method:
         )
       ).to eq(
         controller: "decidim/tunnistamo/omniauth_callbacks",
@@ -31,7 +31,7 @@ describe Decidim::Tunnistamo::Engine do
       expect(
         Decidim::Core::Engine.routes.recognize_path(
           "/users/auth/tunnistamo/callback",
-          method: method
+          method:
         )
       ).to eq(
         controller: "decidim/tunnistamo/omniauth_callbacks",
@@ -72,7 +72,7 @@ describe Decidim::Tunnistamo::Engine do
       allow(env).to receive(:[]).with("PATH_INFO").and_return(
         "/users/auth/tunnistamo"
       )
-      expect(env).to receive(:[]=).with("devise.mapping", ::Devise.mappings[:user])
+      expect(env).to receive(:[]=).with("devise.mapping", Devise.mappings[:user])
       allow(Decidim::Tunnistamo::OmniauthCallbacksController).to receive(
         :action
       ).with(:failure).and_return(action)

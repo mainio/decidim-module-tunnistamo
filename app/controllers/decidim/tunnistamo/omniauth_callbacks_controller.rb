@@ -7,8 +7,11 @@ module Decidim
       helper Decidim::Tunnistamo::Engine.routes.url_helpers
       helper_method :omniauth_registrations_path
 
+      # "failure" is inherited
+      # rubocop:disable Rails/LexicallyScopedActionFilter
       skip_before_action :verify_authenticity_token, only: [:tunnistamo, :failure]
       skip_after_action :verify_same_origin_request, only: [:tunnistamo, :failure]
+      # rubocop:enable Rails/LexicallyScopedActionFilter
 
       # This is called always after the user returns from the authentication
       # flow from the Tunnistamo identity provider.
