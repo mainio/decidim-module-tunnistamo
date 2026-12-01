@@ -23,7 +23,7 @@ module Decidim
       #      <span class="input-group-label">Prefix</span>
       #      <input type="text" name="object[attribute]" id="object_attribute">
       #    </div>
-      #    <span class="form-error" data-form-error-for="object_attribute">There's an error in this field.</span>
+      #    <span class="form-error" data-form-error-for="object_attribute">There is an error in this field.</span>
       #
       # Creates the following kind of markup with the `:suffix` option for a
       # required field:
@@ -41,7 +41,7 @@ module Decidim
       #      <input type="text" name="object[attribute]" id="object_attribute">
       #      <span class="input-group-label">Suffix</span>
       #    </div>
-      #    <span class="form-error" data-form-error-for="object_attribute">There's an error in this field.</span>
+      #    <span class="form-error" data-form-error-for="object_attribute">There is an error in this field.</span>
       #
       def group_text_field(attribute, options = {})
         group_field(attribute, options) do |field_options|

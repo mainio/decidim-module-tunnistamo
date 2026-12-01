@@ -85,13 +85,13 @@ describe Decidim::Tunnistamo::Generators::InstallGenerator do
       default += "      server_uri: <%= ENV[\"OMNIAUTH_TUNNISTAMO_SERVER_URI\"] %>\n"
       default += "      client_id: <%= ENV[\"OMNIAUTH_TUNNISTAMO_CLIENT_ID\"] %>\n"
       default += "      client_secret: <%= ENV[\"OMNIAUTH_TUNNISTAMO_CLIENT_SECRET\"] %>\n"
-      default += "      icon: account-login\n"
+      default += "      icon: login-box-line\n"
       development = "    tunnistamo:\n"
       development += "      enabled: true\n"
       development += "      server_uri: <%= ENV[\"OMNIAUTH_TUNNISTAMO_SERVER_URI\"] %>\n"
       development += "      client_id: <%= ENV[\"OMNIAUTH_TUNNISTAMO_CLIENT_ID\"] %>\n"
       development += "      client_secret: <%= ENV[\"OMNIAUTH_TUNNISTAMO_CLIENT_SECRET\"] %>\n"
-      development += "      icon: account-login\n"
+      development += "      icon: login-box-line\n"
 
       secrets_yml_template.gsub(
         /%TUNNISTAMO_INJECTION_DEFAULT%/,

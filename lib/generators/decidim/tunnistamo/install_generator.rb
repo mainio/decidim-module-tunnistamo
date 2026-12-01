@@ -25,7 +25,7 @@ module Decidim
         def enable_authentication
           secrets_path = Rails.application.root.join("config", "secrets.yml")
           evaluated_secrets = ERB.new(File.read(secrets_path))
-          secrets = YAML.safe_load(evaluated_secrets.result, [], [], true)
+          secrets = YAML.safe_load(evaluated_secrets.result, permitted_classes: [], permitted_symbols: [], aliases: true)
 
           if secrets["default"]["omniauth"]["tunnistamo"]
             say_status :identical, "config/secrets.yml", :blue
@@ -142,7 +142,7 @@ module Decidim
             @final += "      server_uri: <%= ENV[\"OMNIAUTH_TUNNISTAMO_SERVER_URI\"] %>\n"
             @final += "      client_id: <%= ENV[\"OMNIAUTH_TUNNISTAMO_CLIENT_ID\"] %>\n"
             @final += "      client_secret: <%= ENV[\"OMNIAUTH_TUNNISTAMO_CLIENT_SECRET\"] %>\n"
-            @final += "      icon: account-login\n"
+            @final += "      icon: login-box-line\n"
           end
         end
       end

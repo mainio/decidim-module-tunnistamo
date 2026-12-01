@@ -144,10 +144,10 @@ describe "Omniauth login", type: :system do
       describe "accepting tos agreement and double authentication" do
         before do
           tunnistamo_login
-          click_link tunnistamo_user_name
-          click_link "Sign out"
-          click_link "Sign In"
-          click_link "Sign in with Tunnistamo"
+          find("#trigger-dropdown-account").click
+          click_link "Log out"
+          click_link "Log in", match: :first
+          click_link "Log in with Tunnistamo"
         end
 
         it "doesnt confirm user" do
@@ -188,8 +188,8 @@ describe "Omniauth login", type: :system do
   end
 
   def tunnistamo_login
-    click_link "Sign In"
-    click_link "Sign in with Tunnistamo"
+    click_link "Log in", match: :first
+    click_link "Log in with Tunnistamo"
     click_button "I agree with these terms"
   end
 

@@ -42,7 +42,7 @@ describe Decidim::Tunnistamo::FormBuilder do
 
     it "generates the Foundation abide error element" do
       expect(parsed.css(".form-error")).not_to be_empty
-      expect(parsed.css(".form-error")[0].to_s).to eq('<span class="form-error" data-form-error-for="resource_name">There\'s an error in this field.</span>')
+      expect(parsed.css(".form-error")[0].to_s).to eq('<span class="form-error" data-form-error-for="resource_name">There is an error in this field.</span>')
     end
 
     it "generates the correct input element" do

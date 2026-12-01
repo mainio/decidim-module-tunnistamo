@@ -138,7 +138,7 @@ describe "Email confirmation", type: :system do
 
     describe "redirect to sign in path" do
       after do
-        expect(page).to have_content("You need to sign in or sign up before continuing")
+        expect(page).to have_content("You need to log in or sign up before continuing")
         expect(page).to have_current_path decidim.new_user_session_path
       end
 

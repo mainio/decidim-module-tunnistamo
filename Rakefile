@@ -9,16 +9,6 @@ def install_module(path)
   end
 end
 
-# Temporary fix to overcome the issue with babel plugin updates, see:
-# https://github.com/decidim/decidim/pull/10916
-def fix_babel_config(path)
-  Dir.chdir(path) do
-    babel_config = "#{Dir.pwd}/babel.config.json"
-    File.delete(babel_config) if File.exist?(babel_config)
-    FileUtils.cp("#{__dir__}/babel.config.json", Dir.pwd)
-  end
-end
-
 def seed_db(path)
   Dir.chdir(path) do
     system("bundle exec rake db:seed")
@@ -31,7 +21,6 @@ task test_app: "decidim:generate_external_test_app" do
   ENV["OMNIAUTH_TUNNISTAMO_SERVER_URI"] = "https://auth.tunnistamo-test.fi"
   ENV["OMNIAUTH_TUNNISTAMO_CLIENT_ID"] = "client_id"
   ENV["OMNIAUTH_TUNNISTAMO_CLIENT_SECRET"] = "client_secret"
-  fix_babel_config("spec/decidim_dummy_app")
   install_module("spec/decidim_dummy_app")
   Dir.chdir("spec/decidim_dummy_app") { system("bundle exec rails generate decidim:tunnistamo:install --test-initializer true") }
 end
@@ -50,7 +39,6 @@ task :development_app do
     )
   end
 
-  fix_babel_config("development_app")
   install_module("development_app")
   seed_db("development_app")
   Dir.chdir("development_app") do

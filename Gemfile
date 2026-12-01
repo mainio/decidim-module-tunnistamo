@@ -11,15 +11,18 @@ base_path = "../" if File.basename(__dir__) == "development_app"
 require_relative "#{base_path}lib/decidim/tunnistamo/version"
 
 DECIDIM_VERSION = Decidim::Tunnistamo.decidim_version
+
 gem "decidim", DECIDIM_VERSION
 gem "decidim-tunnistamo", path: "."
 
 gem "omniauth-tunnistamo", github: "mainio/omniauth-tunnistamo", branch: "develop"
 
 gem "bootsnap", "~> 1.4"
-gem "puma", ">= 5.0.0"
+gem "puma", ">= 6.4.2"
 gem "uglifier", "~> 4.1"
-gem "webpacker", "6.0.0.rc.5"
+
+# This locks nokogiri to a version < 1.17 so it doesn't cause issues
+gem "nokogiri", "1.16.8"
 
 group :development, :test do
   gem "byebug", "~> 11.0", platform: :mri
@@ -29,10 +32,10 @@ group :development, :test do
 end
 
 group :development do
-  gem "faker", "~> 2.14"
-  gem "letter_opener_web", "~> 1.4"
-  gem "listen", "~> 3.1"
+  gem "faker", "~> 3.2"
+  gem "letter_opener_web", "~> 2.0"
+  gem "listen", "~> 3.8"
   gem "spring", "~> 2.0"
   gem "spring-watcher-listen", "~> 2.0"
-  gem "web-console", "~> 3.7"
+  gem "web-console", "~> 4.2"
 end

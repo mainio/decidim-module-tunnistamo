@@ -59,7 +59,7 @@ default: &default
       server_uri: <%= ENV["OMNIAUTH_TUNNISTAMO_SERVER_URI"] %>
       client_id: <%= ENV["OMNIAUTH_TUNNISTAMO_CLIENT_ID"] %>
       client_secret: <%= ENV["OMNIAUTH_TUNNISTAMO_CLIENT_SECRET"] %>
-      icon: account-login
+      icon: login-box-line
 development:
   # ...
   omniauth:
@@ -69,14 +69,14 @@ development:
       server_uri: <%= ENV["OMNIAUTH_TUNNISTAMO_SERVER_URI"] %>
       client_id: <%= ENV["OMNIAUTH_TUNNISTAMO_CLIENT_ID"] %>
       client_secret: <%= ENV["OMNIAUTH_TUNNISTAMO_CLIENT_SECRET"] %>
-      icon: account-login
+      icon: login-box-line
 ```
 
 This will enable the Tunnistamo authentication for the development environment
 only. In case you want to enable it for other environments as well, apply the
 OmniAuth configuration keys accordingly to other environments as well.
 
-The example configuration will set the `account-login` icon for the the
+The example configuration will set the `login-box-line` icon for the the
 authentication button from the Decidim's own iconset. In case you want to have a
 better and more formal styling for the sign in button, you will need to
 customize the sign in / sign up views.
