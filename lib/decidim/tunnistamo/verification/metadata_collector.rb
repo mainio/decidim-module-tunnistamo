@@ -27,7 +27,7 @@ module Decidim
         #   for the End-User, which is intended to be consumed by the Client."
         def person_identifier_digest
           @person_identifier_digest ||= Digest::MD5.hexdigest(
-            "#{raw_info[:sub]}:#{Rails.application.secrets.secret_key_base}"
+            "#{raw_info[:sub]}:#{Rails.application.secret_key_base}"
           )
         end
 

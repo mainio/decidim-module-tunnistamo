@@ -8,7 +8,7 @@ module Decidim
       class InstallGenerator < Rails::Generators::Base
         source_root File.expand_path("../../templates", __dir__)
 
-        desc "Modifies the secrets.yml configuration file for Tunnistamo."
+        desc "Adds the Tunnistamo Omniauth provider initializer"
 
         class_option(
           :test_initializer,
@@ -19,25 +19,8 @@ module Decidim
         )
 
         def copy_initializer
-          copy_file "tunnistamo_initializer_test.rb", "config/initializers/tunnistamo.rb" if options[:test_initializer]
-        end
-
-        def enable_authentication
-          secrets_path = Rails.application.root.join("config", "secrets.yml")
-          evaluated_secrets = ERB.new(File.read(secrets_path))
-          secrets = YAML.safe_load(evaluated_secrets.result, permitted_classes: [], permitted_symbols: [], aliases: true)
-
-          if secrets["default"]["omniauth"]["tunnistamo"]
-            say_status :identical, "config/secrets.yml", :blue
-          else
-            mod = SecretsModifier.new(secrets_path)
-            final = mod.modify
-
-            target_path = Rails.application.root.join("config", "secrets.yml")
-            File.open(target_path, "w") { |f| f.puts final }
-
-            say_status :insert, "config/secrets.yml", :green
-          end
+          template_name = options[:test_initializer] ? "tunnistamo_initializer_test.rb" : "tunnistamo_initializer.rb"
+          copy_file template_name, "config/initializers/tunnistamo.rb"
         end
 
         def append_tunnistamo_sign_out_iframe

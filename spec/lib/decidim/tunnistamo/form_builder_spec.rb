@@ -26,7 +26,7 @@ describe Decidim::Tunnistamo::FormBuilder do
 
   let(:parsed) { Nokogiri::HTML(output).css("body") }
   let(:parsed_label) { parsed.css("label")[0] }
-  let(:parsed_required) { parsed_label.css("span")[0] }
+  let(:parsed_required) { parsed_label.css("span.label-required")[0] }
   let(:parsed_group) { parsed.css(".input-group")[0] }
 
   describe "#group_text_field" do
@@ -36,7 +36,7 @@ describe Decidim::Tunnistamo::FormBuilder do
 
     it "generates the required field markup" do
       expect(parsed_label.text).to eq("Name*Required field")
-      expect(parsed_required["title"]).to eq("Required field")
+      expect(parsed_required).not_to be_nil
       expect(parsed_required.text).to eq("*Required field")
     end
 

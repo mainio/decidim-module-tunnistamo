@@ -19,7 +19,7 @@ module Decidim
         provider: "tunnistamo",
         uid: "abc123",
         tos_agreement: true,
-        oauth_signature: Digest::MD5.hexdigest("tunnistamo-abc123-#{Rails.application.secrets.secret_key_base}"),
+        oauth_signature: Decidim::OmniauthRegistrationForm.create_signature("tunnistamo", "abc123"),
         avatar_url: nil,
         raw_data: {}
       ).with_context(current_organization: organization)

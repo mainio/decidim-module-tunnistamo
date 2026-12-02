@@ -69,9 +69,9 @@ module Decidim
     end
 
     def self.configured?
-      return false unless Rails.application.secrets.omniauth.has_key?(:tunnistamo)
+      return false unless Decidim.omniauth_providers.has_key?(:tunnistamo)
 
-      Rails.application.secrets.omniauth[:tunnistamo][:enabled]
+      Decidim.omniauth_providers[:tunnistamo][:enabled]
     end
 
     def self.authenticator_for(organization, oauth_hash)
@@ -79,7 +79,7 @@ module Decidim
     end
 
     def self.omniauth_settings
-      secrets = Rails.application.secrets.omniauth[:tunnistamo]
+      secrets = Decidim.omniauth_providers[:tunnistamo]
       server_uri = secrets[:server_uri]
       client_id = secrets[:client_id]
       client_secret = secrets[:client_secret]
