@@ -21,6 +21,9 @@ gem "bootsnap", "~> 1.4"
 gem "puma", ">= 6.4.2"
 gem "uglifier", "~> 4.1"
 
+# This locks nokogiri to a version < 1.17 so it doesn't cause issues
+gem "nokogiri", "1.16.8"
+
 group :development, :test do
   gem "byebug", "~> 11.0", platform: :mri
   gem "decidim-dev", DECIDIM_VERSION

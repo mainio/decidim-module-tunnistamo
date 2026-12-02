@@ -16,7 +16,7 @@ Decidim::Dev.dummy_app_path =
 Decidim::Tunnistamo::Test::Runtime.initializer do
   # Silence the OmniAuth logger
   OmniAuth.config.request_validation_phase = proc {}
-  OmniAuth.config.logger = Logger.new("/dev/null")
+  OmniAuth.config.logger = Logger.new(File::NULL)
 
   # Configure the Tunnistamo module
   Decidim::Tunnistamo.configure do |config|
