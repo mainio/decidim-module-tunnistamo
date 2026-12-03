@@ -94,7 +94,7 @@ module Decidim
             user = User.last
 
             expect(user.sign_in_count).to eq(1)
-            expect(response).to redirect_to("/")
+            expect(response).to redirect_to("/en")
           end
 
           context "when the session has a pending redirect" do
@@ -142,7 +142,7 @@ module Decidim
                   "/users/auth/tunnistamo/callback?code=#{code}&state=#{state}"
                 )
 
-                expect(response).to redirect_to("/change_password")
+                expect(response).to redirect_to("/en/change_password")
               end
             end
           end
@@ -202,7 +202,7 @@ module Decidim
           end
 
           it "redirects to the root path" do
-            expect(response).to redirect_to("/")
+            expect(response).to redirect_to("/en")
           end
 
           context "when the session has a pending redirect" do
@@ -273,7 +273,7 @@ module Decidim
               name: "tunnistamo_idp"
             )
             expect(authorization).to be_nil
-            expect(response).to redirect_to("/users/auth/tunnistamo/logout")
+            expect(response).to redirect_to("/users/auth/tunnistamo/logout?locale=en")
             expect(flash[:alert]).to eq(
               "Another user has already been identified using this identity. Please sign out and sign in again directly using Tunnistamo."
             )

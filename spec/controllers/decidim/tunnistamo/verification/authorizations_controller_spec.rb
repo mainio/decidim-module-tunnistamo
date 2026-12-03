@@ -18,7 +18,7 @@ module Decidim
         describe "GET new" do
           it "redirects the user" do
             get :new
-            expect(response).to redirect_to("/users/auth/tunnistamo")
+            expect(response).to redirect_to("/users/auth/tunnistamo?locale=en")
           end
         end
       end

@@ -12,8 +12,6 @@ module Decidim
   module Tunnistamo
     autoload :FormBuilder, "decidim/tunnistamo/form_builder"
 
-    include ActiveSupport::Configurable
-
     @configured = false
 
     # Defines the email domain for the auto-generated email addresses for the
@@ -26,46 +24,40 @@ module Decidim
     # registration.
     #
     # In case this is not defined, the default is the organization's domain.
-    config_accessor :auto_email_domain
+    mattr_accessor :auto_email_domain
 
     # After successful user authorization with strong identification
     # providers (Suomi.fi/school/etc.), forget remember me.
-    config_accessor :strong_identity_providers
+    mattr_accessor :strong_identity_providers
 
     # The requested OpenID scopes for the Omniauth strategy. The data returned
     # by the authentication service can differ depending on the defined scopes.
     #
     # See: https://openid.net/specs/openid-connect-basic-1_0.html#Scopes
-    config_accessor :scope do
-      [:openid, :email, :profile]
-    end
+    mattr_accessor :scope, default: [:openid, :email, :profile]
 
     # Allows customizing the authorization workflow e.g. for adding custom
     # workflow options or configuring an action authorizer for the
     # particular needs.
-    config_accessor :workflow_configurator do
-      lambda do |workflow|
-        # By default, expiration is set to 0 minutes which means it will
-        # never expire.
-        workflow.expires_in = 0.minutes
-      end
-    end
+    mattr_accessor :workflow_configurator, default: lambda { |workflow|
+      # By default, expiration is set to 0 minutes which means it will
+      # never expire.
+      workflow.expires_in = 0.minutes
+    }
 
     # Allows customizing parts of the authentication flow such as validating
     # the authorization data before allowing the user to be authenticated.
-    config_accessor :authenticator_class do
-      Decidim::Tunnistamo::Authentication::Authenticator
-    end
+    mattr_accessor :authenticator_class, default: Decidim::Tunnistamo::Authentication::Authenticator
 
     # Allows customizing how the authorization metadata gets collected from
     # the OAuth attributes passed from the authorization endpoint.
-    config_accessor :metadata_collector_class do
-      Decidim::Tunnistamo::Verification::MetadataCollector
-    end
+    mattr_accessor :metadata_collector_class, default: Decidim::Tunnistamo::Verification::MetadataCollector
 
     # Enables email confirmation process after successful login
-    config_accessor :confirm_emails do
-      false
+    mattr_accessor :confirm_emails, default: false
+
+    def self.configure
+      yield self
     end
 
     def self.configured?

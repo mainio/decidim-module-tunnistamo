@@ -13,7 +13,6 @@ require_relative "#{base_path}lib/decidim/tunnistamo/version"
 DECIDIM_VERSION = Decidim::Tunnistamo.decidim_version
 
 gem "decidim", DECIDIM_VERSION
-gem "decidim-initiatives", DECIDIM_VERSION
 gem "decidim-tunnistamo", path: "."
 
 gem "omniauth-tunnistamo", github: "mainio/omniauth-tunnistamo", branch: "develop"
@@ -25,10 +24,6 @@ gem "uglifier", "~> 4.1"
 group :development, :test do
   gem "byebug", "~> 11.0", platform: :mri
   gem "decidim-dev", DECIDIM_VERSION
-
-  # Fix issue with simplecov-cobertura
-  # See: https://github.com/jessebs/simplecov-cobertura/pull/44
-  gem "rexml", "3.4.1"
 end
 
 group :development do
