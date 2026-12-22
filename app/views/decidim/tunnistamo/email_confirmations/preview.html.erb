@@ -16,10 +16,12 @@
           <%= t("description", scope: translation_scope) %>
         </p>
       </div>
+
       <p>
         <%= "#{t("help_1", scope: translation_scope)}:" %>
         <strong><%= current_user.tunnistamo_email_sent_to %></strong>
       </p>
+
       <p>
         <%= t("help_2", scope: translation_scope) %>
         <%= link_to t("help_3", scope: translation_scope), new_email_confirmation_path, class: "underline" %>
@@ -34,11 +36,30 @@
           <%= t("forms.required_explanation") %>
         </p>
 
-        <div class="tunnistamo-verification-code">
+        <div class="tunnistamo-verification-code w-60 max-w-full mx-auto
+                    [&_.input-group]:flex
+                    [&_.input-group]:items-stretch
+                    [&_.input-group-label]:flex
+                    [&_.input-group-label]:items-center
+                    [&_.input-group-label]:px-3
+                    [&_.input-group-label]:bg-[#f3f4f6]
+                    [&_.input-group-label]:border
+                    [&_.input-group-label]:border-[#9ca3af]
+                    [&_.input-group-label]:border-r-0
+                    [&_.input-group-label]:rounded-l
+                    [&_.input-group-label]:whitespace-nowrap
+                    [&_.input-group-field]:flex-1
+                    [&_.input-group-field]:min-w-0
+                    [&_.input-group-field]:!m-0
+                    [&_.input-group-field]:!rounded-l-none">
           <%= form.group_text_field(:code, prefix: "#{current_organization.reference_prefix}-") %>
         </div>
 
-        <%= form.submit t("submit", scope: translation_scope), class: "button button__lg button__secondary w-full", data: { disable: true } %>
+        <div class="flex justify-center">
+          <%= form.submit t("submit", scope: translation_scope),
+                          class: "button button__lg button__secondary w-fit",
+                          data: { disable: true } %>
+        </div>
       </div>
     <% end %>
   </div>
