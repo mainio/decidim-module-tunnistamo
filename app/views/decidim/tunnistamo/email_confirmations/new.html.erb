@@ -1,33 +1,38 @@
-<%= decidim_form_for(@form, url: email_confirmations_path, class: "form grid-container") do |form| %>
-  <div class="row margin-vertical-1">
-    <div class="columns large-offset-2 large-8">
-      <div class="row column">
-        <h1><%= t(".title") %></h1>
+<% translation_scope = "decidim.tunnistamo.email_confirmations.new" %>
+
+<%= render layout: "layouts/decidim/shared/layout_center", locals: { columns: 8 } do %>
+  <div class="space-y-6">
+    <h1 class="title-decorator">
+      <%= t("title", scope: translation_scope) %>
+    </h1>
+
+    <div class="flash">
+      <div class="flash__icon">
+        <%= icon "information-line" %>
       </div>
 
-      <div class="row column">
+      <div class="flash__message space-y-2">
         <p>
-          <%= t(".description") %>
+          <%= t("description", scope: translation_scope) %>
         </p>
-        <% if true %>
-          <p>
-            <%= t(".additional_check") %>
-          </p>
-        <% end %>
-      </div>
-
-      <div class="row column">
-        <div class="field">
-          <%= form.email_field :email, label: t(".email") %>
-        </div>
-      </div>
-
-      <div class="row column">
-        <div class="actions">
-          <%= form.submit t(".submit"), class: "button expanded", data: { disable: true } %>
-        </div>
       </div>
     </div>
+    <p>
+      <%= t("additional_check", scope: translation_scope) %>
+    </p>
+
+    <%= decidim_form_for(@form, url: email_confirmations_path, html: { class: "form form-defaults" }) do |form| %>
+      <div class="form__wrapper">
+        <div class="w-96 max-w-full mx-auto">
+          <%= form.email_field :email, label: t("email", scope: translation_scope) %>
+        </div>
+
+        <div class="flex justify-center">
+          <%= form.submit t("submit", scope: translation_scope),
+                          class: "button button__lg button__secondary w-fit",
+                          data: { disable: true } %>
+        </div>
+      </div>
+    <% end %>
   </div>
 <% end %>
-
